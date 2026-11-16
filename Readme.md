@@ -15,6 +15,12 @@ You will need to install libjpeg-turbo (http://sourceforge.net/projects/libjpeg-
 
 #Compiling
 
+Linux x86_64 builds use the bundled libjpeg-turbo 2.1.5 shared library, so they
+do not require a system `libturbojpeg` package. The library is
+distributed under the IJG and Modified BSD licenses; see
+`libs/turbo-jpeg/LICENSE.libjpeg-turbo` for the full notices. This software is
+based in part on the work of the Independent JPEG Group.
+
 * Visual studio 2015 (instructions by [tgfrerer](https://github.com/tgfrerer) and [mattfelsen](https://github.com/mattfelsen))
   * turboJPEG libraries for vs2015 compiled straight off the sources using the following recipe:
   * download [turbojpeg source v1.4.1](http://sourceforge.net/projects/libjpeg-turbo/files/1.4.1/libjpeg-turbo-1.4.1.tar.gz/download)

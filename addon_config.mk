@@ -13,8 +13,11 @@ osx:
 	ADDON_SOURCES += src/ofxTurboJpeg.cpp
 
 linux64:
-	ADDON_LDFLAGS = -lturbojpeg
-
+	ADDON_INCLUDES = src libs/turbo-jpeg/include
+	ADDON_LIBS = libs/turbo-jpeg/lib/linux64/libturbojpeg.so.0.2.0
+	ADDON_DATA = libs/turbo-jpeg/lib/linux64/libturbojpeg.so.0.2.0
+	ADDON_DATA += libs/turbo-jpeg/lib/linux64/libturbojpeg.so.0
+	ADDON_LDFLAGS = -Wl,-rpath=./data
 linuxarmv7l:
 
 	ADDON_LIBS = libs/turbo-jpeg/lib/linuxarmv7l/libjpeg.a
