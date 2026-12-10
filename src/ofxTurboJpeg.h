@@ -18,12 +18,6 @@ public:
 	void save(const ofPixels & img, const string & path, int jpegQuality = 90);
 	void save(ofBuffer & buf, const ofPixels & pix, int jpegQuality = 90);
 
-	OF_DEPRECATED_MSG("Use ofPixels api instead.", bool load(ofImage & img, const string & path));
-	OF_DEPRECATED_MSG("Use ofPixels api instead.", bool load(ofImage & img, const ofBuffer & buf));
-
-	OF_DEPRECATED_MSG("Use ofPixels api instead.", void save(ofImage * img, const string & path, int jpegQuality = 90));
-	OF_DEPRECATED_MSG("Use ofPixels api instead.", void save(const ofImage & img, const string & path, int jpegQuality = 90));
-
 	template <class T>
 	bool compress( T & img, int jpegQuality, ofBuffer & buffer){
 

@@ -4,7 +4,7 @@
 //========================================================================
 int main( ){
 
-	ofSetupOpenGL(1024,820, OF_WINDOW);// <-------- setup the GL context
+	ofSetupOpenGL(2048,820, OF_WINDOW);// <-------- setup the GL context
 
 	// this kicks off the running of my app
 	// can be OF_WINDOW or OF_FULLSCREEN

@@ -1,5 +1,4 @@
 #include "ofxTurboJpeg.h"
-#include <sys/stat.h>
 
 ofxTurboJpeg::ofxTurboJpeg(){
 
@@ -35,6 +34,8 @@ bool ofxTurboJpeg::load(ofPixels &pix, const string & path){
 
 
 bool ofxTurboJpeg::load(ofPixels &pix, const ofBuffer& buf){
+	if (!handleDecompress || buf.size() == 0) return false;
+
 	int w, h;
 	int subsamp;
 	int ok = tjDecompressHeader2(handleDecompress, (unsigned char*)buf.getData(), buf.size(), &w, &h, &subsamp);
@@ -50,56 +51,21 @@ bool ofxTurboJpeg::load(ofPixels &pix, const ofBuffer& buf){
 }
 
 
-bool ofxTurboJpeg::load(ofImage &img, const string & path){
-	ofPixels pix;
-	if (!load(pix, path)) return false;
-	img.setFromPixels(pix);
-	return true;
-}
-
-
-bool ofxTurboJpeg::load(ofImage &img, const ofBuffer& buf){
-	ofPixels pix;
-	if (!load(pix, buf)) return false;
-	img.setFromPixels(pix);
-	return true;
-}
-
-
-void ofxTurboJpeg::save(ofImage * img, const string & path, int jpegQuality ){
-	
-	if (img == NULL) return;
-	
-	int pitch = 0, flags = 0, jpegsubsamp = 0;
-	unsigned long size = 0;
-	int bpp = 3;	//rgb only for now...
-	unsigned char * output = (unsigned char*) malloc ( sizeof(char) * img->getWidth() * img->getHeight() * bpp );
-	tjCompress(handleCompress, img->getPixels().getData(), img->getWidth(), pitch, img->getHeight(), bpp, output, &size, jpegsubsamp, jpegQuality, flags);
-	
-	string filePath = ofToDataPath( path, false);
-	FILE * file = fopen( filePath.c_str(), "wb");
-	fwrite ( output , 1 , size , file );
-	fclose( file);
-	free (output);
-}
-
-
 void ofxTurboJpeg::save(ofBuffer &buf, const ofPixels& pix, int jpegQuality){
-	int pitch = 0, flags = 0, jpegsubsamp = 0;
-	unsigned long size = 0;
-	
-	
+	if (!handleCompress || !pix.isAllocated()) return;
+
 	if (pix.getImageType() == OF_IMAGE_COLOR)
 	{
-		int bpp = 3;
-		vector<unsigned char> buffer;
-		buffer.resize(pix.getWidth() * pix.getHeight() * bpp);
-		
-		unsigned char * output = &buffer[0];
-		
-		tjCompress(handleCompress, (unsigned char*)(pix.getData()), pix.getWidth(), pitch, pix.getHeight(), bpp, output, &size, jpegsubsamp, jpegQuality, flags);
-		
-		buf.set((const char*)output, size);
+		unsigned char * output = nullptr;
+		unsigned long size = 0;
+		int result = tjCompress2(handleCompress, const_cast<unsigned char *>(pix.getData()),
+			pix.getWidth(), 0, pix.getHeight(), TJPF_RGB, &output, &size, TJSAMP_444, jpegQuality, 0);
+		if (result == 0) {
+			buf.set(reinterpret_cast<const char *>(output), size);
+		} else {
+			ofLogError("ofxTurboJpeg") << "Error in tjCompress2(): " << tjGetErrorStr();
+		}
+		tjFree(output);
 	}
 	else if (pix.getImageType() == OF_IMAGE_COLOR_ALPHA)
 	{
@@ -146,13 +112,8 @@ void ofxTurboJpeg::save(ofBuffer &buf, const ofPixels& pix, int jpegQuality){
 void ofxTurboJpeg::save(const ofPixels& pix, const string & path, int jpegQuality){
 	ofBuffer buf;
 	save(buf, pix, jpegQuality);
-	ofBufferToFile(path, buf, true);
+	if (buf.size() > 0) ofBufferToFile(path, buf, true);
 }
-
-void ofxTurboJpeg::save(const ofImage& img, const string & path, int jpegQuality){
-	save(img.getPixels(), path, jpegQuality);
-}
-
 
 int ofxTurboJpeg::getTJPixelFormat( ofImageType fmt ){
 	switch (fmt){

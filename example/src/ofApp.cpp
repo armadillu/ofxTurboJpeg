@@ -4,26 +4,29 @@
 //--------------------------------------------------------------
 void ofApp::setup(){
 
-	float framerate = 5;
-	ofBackground(0, 0, 0, 0);
-	ofSetFrameRate(framerate);
+	ofBackground(0);
+
+	// load with turboJPG //////////////////////////
+	const bool turboLoaded = turbo.load(turboJpegLoadedImage.getPixels(), "loadTest.jpg");
+	if (turboLoaded) turboJpegLoadedImage.update();
+
+	// load with freeImage //////////////////////////
+	bool loadedFree = freeImageLoadedImage.load("loadTest.jpg");
+	if(loadedFree) freeImageLoadedImage.update();
+
+
+	// save with turboJPG //////////////////////////
+	if (turboLoaded) turbo.save(turboJpegLoadedImage.getPixels(), "save turbo.jpg", 85);
+
+	// save with freeImage //////////////////////////
+	if(loadedFree) freeImageLoadedImage.save("save freeImge.jpg", OF_IMAGE_QUALITY_BEST);
+
+	ofLogNotice() << "setup() done!";
 }
 
 //--------------------------------------------------------------
 void ofApp::update(){
-	
-	// load with turboJPG //////////////////////////
-    turbo.load(turboJpegLoadedImage,"loadTest.jpg");
 
-	// load with freeImage //////////////////////////
-	freeImageLoadedImage.load("loadTest.jpg");
-	
-
-	// save with turboJPG //////////////////////////
-	turbo.save( &turboJpegLoadedImage, "save turbo.jpg", 75);
-	
-	// save with freeImage //////////////////////////
-	freeImageLoadedImage.save("freeImge.jpg", OF_IMAGE_QUALITY_HIGH);
 }
 
 //--------------------------------------------------------------

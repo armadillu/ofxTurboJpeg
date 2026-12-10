@@ -26,5 +26,4 @@ class ofApp : public ofBaseApp{
 		ofImage turboJpegLoadedImage;	//turboJpg
 		ofImage freeImageLoadedImage;	//freeImage
 		
-		ofxTimeMeasurements * chrono;
 };

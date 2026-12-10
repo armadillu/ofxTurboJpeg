@@ -12,6 +12,10 @@ osx:
 	ADDON_SOURCES = src/ofxTurboJpeg.h
 	ADDON_SOURCES += src/ofxTurboJpeg.cpp
 
+	# Keep TurboJPEG's JPEG symbols separate from openFrameworks' FreeImage archive.
+	ADDON_LIBS_EXCLUDE = libs/turbo-jpeg/lib/osx/%
+	ADDON_LDFLAGS = /opt/libjpeg-turbo/lib/libturbojpeg.dylib
+
 linux64:
 	ADDON_INCLUDES = src libs/turbo-jpeg/include
 	ADDON_LIBS = libs/turbo-jpeg/lib/linux64/libturbojpeg.so.0.2.0

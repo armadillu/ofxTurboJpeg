@@ -1,19 +1,27 @@
-#About
+# About
 Rough OF addon that uses turbo-jpeg lib to read and write jpegs. 2-4 times faster than OF's freeImge based jpeg en/decoder.
 
-You will need to install libjpeg-turbo (http://sourceforge.net/projects/libjpeg-turbo/) and its dylibs or freemImage's internal version of libjpeg will conflict with the one required by libjpeg-turbo, throwing a "Wrong JPEG library version: library is 80, caller expects 62" error. Alternatively you can just place the "libturbojpeg.dylib" by the binary and it should work. Only tested on OSX Lion.
-
 	ofxTurboJpeg turbo;
-	
-	//load jpeg
-	ofImage * image = turbo.load("loadTest.jpg");
-	
-	//save jpeg
-	turbo.save(image, "save turbo.jpg", 75);
+	ofPixels pixels;
+	if (turbo.load(pixels, "loadTest.jpg")) {
+		turbo.save(pixels, "save turbo.jpg", 75);
+	}
+
+When loading into an `ofImage`, pass `image.getPixels()` to `load()` and call
+`image.update()` after a successful load to refresh its texture for drawing.
 
 ![ofxTurboJpeg screenshot](http://farm8.staticflickr.com/7243/6999702551_fc8812d210_z.jpg)
 
-#Compiling
+# Compiling
+
+On macOS, install the libjpeg-turbo macOS package so the shared library is
+available at `/opt/libjpeg-turbo/lib/libturbojpeg.dylib`. Re-run the openFrameworks
+Project Generator for existing projects to pick up the addon's link settings.
+Remove any manually added libraries from the addon's `libs/turbo-jpeg/lib/osx`
+directory from the Xcode target's linker flags.
+In OF_uricat, `Scripts/createAddonExamples.sh` generates both TurboJPEG examples.
+The shared library keeps TurboJPEG's JPEG calls separate from FreeImage's
+bundled JPEG implementation.
 
 Linux x86_64 builds use the bundled libjpeg-turbo 2.1.5 shared library, so they
 do not require a system `libturbojpeg` package. The library is
