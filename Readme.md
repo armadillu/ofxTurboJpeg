@@ -1,18 +1,17 @@
-# About
+#About
 Rough OF addon that uses turbo-jpeg lib to read and write jpegs. 2-4 times faster than OF's freeImge based jpeg en/decoder.
 
 	ofxTurboJpeg turbo;
-	ofPixels pixels;
-	if (turbo.load(pixels, "loadTest.jpg")) {
-		turbo.save(pixels, "save turbo.jpg", 75);
-	}
-
-When loading into an `ofImage`, pass `image.getPixels()` to `load()` and call
-`image.update()` after a successful load to refresh its texture for drawing.
+	
+	//load jpeg
+	ofImage * image = turbo.load("loadTest.jpg");
+	
+	//save jpeg
+	turbo.save(image, "save turbo.jpg", 75);
 
 ![ofxTurboJpeg screenshot](http://farm8.staticflickr.com/7243/6999702551_fc8812d210_z.jpg)
 
-# Compiling
+#Compiling
 
 On macOS, install the libjpeg-turbo macOS package so the shared library is
 available at `/opt/libjpeg-turbo/lib/libturbojpeg.dylib`. Re-run the openFrameworks
