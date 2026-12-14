@@ -1,17 +1,35 @@
-#About
-Rough OF addon that uses turbo-jpeg lib to read and write jpegs. 2-4 times faster than OF's freeImge based jpeg en/decoder.
+# ofxTurboJpeg
 
-	ofxTurboJpeg turbo;
-	
-	//load jpeg
-	ofImage * image = turbo.load("loadTest.jpg");
-	
-	//save jpeg
-	turbo.save(image, "save turbo.jpg", 75);
+Read and write JPEGs with libjpeg-turbo and openFrameworks.
+
+```cpp
+ofxTurboJpeg turbo;
+ofPixels pixels;
+if (turbo.load(pixels, "loadTest.jpg")){
+    turbo.save(pixels, "save turbo.jpg", 75);
+}
+```
+
+Both file and buffer loads return one channel for grayscale JPEGs and three
+RGB channels for color JPEGs. Earlier versions expanded grayscale to RGB.
+Check `load()` before using the pixels. It returns `false` and clears the output
+if the header or pixel data fails to decode. If you need RGB for every image,
+call `pixels.setImageType(OF_IMAGE_COLOR)` after a successful load.
+
+`save()` and `compress()` write single-channel pixels as grayscale JPEGs.
+RGB, BGR, RGBA and BGRA inputs produce color JPEGs. JPEG discards alpha.
+Use a separate `ofxTurboJpeg` instance per concurrent worker.
 
 ![ofxTurboJpeg screenshot](http://farm8.staticflickr.com/7243/6999702551_fc8812d210_z.jpg)
 
-#Compiling
+## Tests
+
+Build [tests/roundtrip.cpp](tests/roundtrip.cpp) as the sole application source
+in a desktop openFrameworks target with this addon. Run it without arguments.
+The test checks grayscale and color round trips, rejected input and decoder
+reuse. Two intentional decode errors appear before the success message.
+
+## Compiling
 
 On macOS, install the libjpeg-turbo macOS package so the shared library is
 available at `/opt/libjpeg-turbo/lib/libturbojpeg.dylib`. Re-run the openFrameworks

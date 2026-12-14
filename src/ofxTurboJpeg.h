@@ -12,6 +12,7 @@ public:
 	ofxTurboJpeg();
 	~ofxTurboJpeg();
 
+	// Grayscale JPEGs yield one channel, color JPEGs yield RGB. Failed loads clear pix.
 	bool load(ofPixels & pix, const string & path);
 	bool load(ofPixels & pix, const ofBuffer & buf);
 
@@ -21,34 +22,8 @@ public:
 	template <class T>
 	bool compress( T & img, int jpegQuality, ofBuffer & buffer){
 
-		if (img.getWidth() == 0) return NULL;
-
-		int pitch = 0, flags = 0, jpegsubsamp = 0;
-		buffer.clear();
-
-		unsigned int bpp = img.getPixels().getNumChannels();
-		unsigned int bytesPerLine = img.getPixels().getBytesPerPixel() *  img.getWidth();
-		unsigned char* data = NULL;
-
-		unsigned long size = 0;
-
-		if ( bpp == 1 ){
-			jpegsubsamp = TJSAMP_GRAY;
-		}
-
-		int ok = tjCompress2(handleCompress, img.getPixels().getData(), img.getWidth(), bytesPerLine, img.getHeight(), getTJPixelFormat(img.getPixels().getImageType()), &data, &size, jpegsubsamp, jpegQuality, flags);
-
-		if (ok != 0)
-		{
-			ofLogError("Error in tjCompress():")<<tjGetErrorStr();
-			tjFree(data);
-
-			return false;
-		} else {
-			buffer.set((char*)(data), size);
-			tjFree(data);
-			return true;
-		}
+		save(buffer, img.getPixels(), jpegQuality);
+		return buffer.size() > 0;
 	}
 
 private:
@@ -56,5 +31,4 @@ private:
 	tjhandle handleCompress;
 	tjhandle handleDecompress;
 
-    int getTJPixelFormat( ofImageType fmt );
 };
